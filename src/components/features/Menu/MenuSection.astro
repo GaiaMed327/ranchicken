@@ -1,0 +1,179 @@
+---
+// src/components/features/MenuSection.astro
+
+const categories = [
+  { id: "all", name: "Todos" },
+  { id: "paquetes", name: "Paquetes" },
+  { id: "alimentos", name: "Alimentos" },
+  { id: "guarniciones", name: "Guarniciones" },
+  { id: "bebidas", name: "Bebidas" }
+];
+
+const products = [
+  {
+    id: "p1",
+    name: "Paquete Familiar Ranchero",
+    category: "paquetes",
+    price: 320,
+    description: "1 Pollo Ranchero completo, arroz grande, frijoles charros grandes, tortillas y salsas.",
+    image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    id: "p2",
+    name: "1/2 Pollo Rostizado",
+    category: "alimentos",
+    price: 110,
+    description: "Medio pollo rostizado al punto, acompañado de papas cambray y salsas.",
+    image: "https://images.unsplash.com/photo-1598103442097-8b74394b98c6?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    id: "p3",
+    name: "Frijoles Charros Grandes",
+    category: "guarniciones",
+    price: 45,
+    description: "Receta tradicional con tocino, salchicha, chorizo y un toque de chile de árbol.",
+    image: "https://images.unsplash.com/photo-1541832676-9b763b0239ab?w=500&auto=format&fit=crop&q=60"
+  },
+  {
+    id: "p4",
+    name: "Refresco Familiar 2L",
+    category: "bebidas",
+    price: 40,
+    description: "Variedad de sabores ideales para acompañar tu paquete familiar.",
+    image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=500&auto=format&fit=crop&q=60"
+  }
+];
+---
+
+<section id="menu-digital" class="bg-white py-20 px-4 sm:px-6 lg:px-8 text-stone-900">
+  <div class="max-w-7xl mx-auto space-y-10">
+    
+    <!-- Encabezado de la Sección -->
+    <div class="text-center space-y-3">
+      <h3 class="text-xs sm:text-sm font-black tracking-widest text-orange-600 uppercase">
+        NUESTRA CARTA
+      </h3>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase leading-none">
+        EXPLORA EL MENÚ DIGITAL
+      </h2>
+    </div>
+
+    <!-- Barra de Filtros (Categorías) -->
+    <div class="flex justify-start md:justify-center overflow-x-auto pb-3 gap-2 no-scrollbar snap-x">
+      {categories.map((category) => (
+        <button
+          data-filter={category.id}
+          class="filter-btn snap-center whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-bold border transition-all duration-200 active:scale-95"
+        >
+          {category.name}
+        </button>
+      ))}
+    </div>
+
+    <!-- Grid de Productos -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {products.map((product) => (
+        <div 
+          data-category={product.category}
+          class="product-card bg-stone-50 border border-stone-200/60 rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300 group"
+        >
+          <!-- Contenedor Imagen -->
+          <div class="relative aspect-video sm:aspect-square overflow-hidden bg-stone-200">
+            <img 
+              src={product.image} 
+              alt={product.name}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <span class="absolute top-3 right-3 bg-zinc-950/80 backdrop-blur-md text-white text-xs font-black uppercase px-3 py-1 rounded-full">
+              {product.category}
+            </span>
+          </div>
+
+          <!-- Información del Producto -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-1.5">
+              <h4 class="text-lg font-black tracking-tight uppercase leading-tight text-zinc-900">
+                {product.name}
+              </h4>
+              <p class="text-stone-500 text-xs line-clamp-2 leading-relaxed">
+                {product.description}
+              </p>
+            </div>
+
+            <!-- Precio y Acción -->
+            <div class="flex items-center justify-between pt-2">
+              <span class="text-xl font-black tracking-tight text-orange-600">
+                ${product.price}
+              </span>
+              <button 
+                data-id={product.id}
+                data-name={product.name}
+                data-price={product.price}
+                class="add-to-cart-btn bg-zinc-900 hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-2xl transition-colors duration-200 active:scale-95 flex items-center gap-1.5"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Ocultar barra de scroll horizontal en móviles manteniendo la funcionalidad */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
+<script>
+  // Lógica interactiva de filtrado en el cliente
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const productCards = document.querySelectorAll('.product-card');
+
+  function setFilter(category: string) {
+    // Actualizar estados visuales de los botones
+    filterButtons.forEach(btn => {
+      const isSelected = btn.getAttribute('data-filter') === category;
+      if (isSelected) {
+        btn.classList.remove('bg-white', 'text-stone-700', 'border-stone-200');
+        btn.classList.add('bg-orange-600', 'text-white', 'border-orange-600', 'shadow-md', 'shadow-orange-500/20');
+      } else {
+        btn.classList.remove('bg-orange-600', 'text-white', 'border-orange-600', 'shadow-md', 'shadow-orange-500/20');
+        btn.classList.add('bg-white', 'text-stone-700', 'border-stone-200', 'hover:border-stone-300');
+      }
+    });
+
+    // Filtrar las tarjetas de productos en el DOM
+    productCards.forEach(card => {
+      const cardCategory = card.getAttribute('data-category');
+      if (category === 'all' || cardCategory === category) {
+        (card as HTMLElement).style.display = 'flex';
+      } else {
+        (card as HTMLElement).style.display = 'none';
+      }
+    });
+  }
+
+  // Inicializar con la categoría "Todos" activa
+  setFilter('all');
+
+  // Agregar escuchas de eventos a los botones
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const category = button.getAttribute('data-filter');
+      if (category) setFilter(category);
+    });
+  });
+</script>

@@ -1,0 +1,78 @@
+---
+// src/components/features/Hero.astro
+---
+
+<section class="relative min-h-[90vh] md:min-h-screen flex items-center bg-zinc-950 text-white overflow-hidden">
+  
+  <div class="absolute inset-0 z-0">
+    <img 
+      src="/images/pollo.jpeg" 
+      alt="Pollo Rostizado Ranchicken" 
+      class="w-full h-full object-cover object-center md:object-[right_center] scale-100 md:scale-110"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-900/70 to-transparent md:bg-gradient-to-r md:from-zinc-950 md:via-zinc-950/80 md:to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 md:py-24">
+    <div class="max-w-xl md:max-w-2xl lg:max-w-3xl space-y-6">
+      
+      <div class="inline-flex items-center gap-2 bg-zinc-900/80 backdrop-blur-md border border-amber-500/30 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold text-amber-400 tracking-wide uppercase">
+        <span class="flex h-2 w-2 relative">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+        </span>
+        TECÁMAC · EDO. DE MÉXICO
+      </div>
+
+      <div class="space-y-1">
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight uppercase leading-none">
+          RANCHICKEN
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500 drop-shadow-[0_2px_10px_rgba(249,115,22,0.3)]">
+            TECAMAC
+          </span>
+        </h1>
+      </div>
+
+      <p class="text-xl sm:text-2xl italic font-medium text-amber-100/90 tracking-wide">
+        "Un sabor para recordar"
+      </p>
+
+      <p class="text-base sm:text-lg text-zinc-300 max-w-lg leading-relaxed">
+        Pollo rostizado y ranchero recién hecho, paquetes familiares y guarniciones que llegan calientitas a tu mesa.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
+        <a 
+          href="https://wa.me/525636647909?text=¡Hola!%20Me%20gustaría%20hacer%20un%20pedido." 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-emerald-900/30 transition-all duration-200 text-center text-lg"
+        >
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.24 8.43 3.496 2.253 2.256 3.491 5.253 3.491 8.438 0 6.58-5.351 11.928-11.93 11.928-2.006-.002-3.975-.51-5.728-1.477L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.596-1.01-5.036-2.85-6.88C16.637 2.14 14.2 1.128 11.99 1.128c-5.439 0-9.865 4.372-9.87 9.746-.002 1.773.475 3.43 1.374 4.954L2.5 21.5l5.912-1.534z"/>
+          </svg>
+          Pedir por WhatsApp
+        </a>
+
+        <a 
+          href="#menu-digital" 
+          class="flex items-center justify-center gap-2 bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 text-zinc-100 font-bold px-8 py-4 rounded-xl transition-colors duration-200 text-lg"
+        >
+          Ver Menú
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 animate-pulse">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/60 max-w-xs">
+        <div class="flex text-amber-400">
+          {"★★★★★".split("").map((star) => <span>{star}</span>)}
+        </div>
+        <span class="font-bold text-sm">4.1</span>
+        <span class="text-zinc-400 text-sm">| +238 reseñas</span>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,90 @@
+---
+// src/components/features/Features.astro
+
+const features = [
+  {
+    title: "POLLO RECIÉN ROSTIZADO",
+    description: "Asado lento sobre fuego para que llegue jugoso.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-white">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 0 0 .495-7.467 5.99 5.99 0 0 0-1.925 3.546 5.974 5.974 0 0 1-2.133-1A3.75 3.75 0 0 0 12 18Z" />
+          </svg>`
+  },
+  {
+    title: "ENTREGA A DOMICILIO",
+    description: "Tu pedido caliente en la puerta de tu casa.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-white">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.129-1.125v-3.75c0-.621-.504-1.125-1.125-1.125H16.5M14.25 18.75h-5.25M16.5 14.25H12v-9.75A1.125 1.125 0 0 0 10.875 3.375H4.125A1.125 1.125 0 0 0 3 4.5v9.75m13.5 0v-4.5c0-.621.504-1.125 1.125-1.125h3.125M16.5 14.25h3.75M5.625 7.5h.008v.008h-.008V7.5Z" />
+          </svg>`
+  },
+  {
+    title: "PARA LLEVAR",
+    description: "Pasa, recoge y disfruta donde quieras.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-white">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+          </svg>`
+  },
+  {
+    title: "CONSUMO EN EL LUGAR",
+    description: "Disfruta de tus platillos calientes directo en nuestras mesas.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-white">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z" />
+          </svg>`
+  },
+  {
+    title: "IDEAL PARA FAMILIAS",
+    description: "Ambiente cálido y paquetes diseñados para compartir con los tuyos.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-white">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+          </svg>`
+  },
+  {
+    title: "TERRAZA DISPONIBLE",
+    description: "Espacio abierto y fresco para disfrutar de un buen rato.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-white">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+          </svg>`
+  }
+];
+---
+
+<section id="features" class="bg-stone-50 py-20 px-4 sm:px-6 lg:px-8 text-stone-900">
+  <div class="max-w-7xl mx-auto text-center space-y-12">
+    
+    <!-- Encabezados -->
+    <div class="space-y-3">
+      <h3 class="text-xs sm:text-sm font-black tracking-widest text-orange-600 uppercase">
+        ¿POR QUÉ ELEGIRNOS?
+      </h3>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase max-w-2xl mx-auto leading-none">
+        LA DIFERENCIA SE NOTA EN CADA BOCADO
+      </h2>
+    </div>
+
+    <!-- Grid de Tarjetas Adaptado a 6 Elementos -->
+    <!-- Móvil: 1 col | Tablet (sm/md): 2 cols | Escritorio (lg): 3 cols -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+      {features.map((feature) => (
+        <div class="bg-white p-8 rounded-3xl border border-stone-200/60 shadow-sm hover:shadow-md hover:border-orange-500/20 transition-all duration-300 flex flex-col space-y-5">
+          
+          <!-- Contenedor del Icono con Gradiente de Fuego -->
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-md shadow-orange-500/20">
+            <Fragment set:html={feature.icon} />
+          </div>
+
+          <!-- Textos de la tarjeta -->
+          <div class="space-y-2">
+            <h4 class="text-xl font-black tracking-tight uppercase leading-none">
+              {feature.title}
+            </h4>
+            <p class="text-stone-600 text-sm leading-relaxed">
+              {feature.description}
+            </p>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

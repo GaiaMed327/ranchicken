@@ -1,0 +1,103 @@
+---
+// src/components/features/Catering.astro
+
+const title = "CATERING Y EVENTOS";
+const subtitle = "LLEVAMOS EL MEJOR SABOR A TUS CELEBRACIONES";
+const description = "Ya sea un cumpleaños, una reunión familiar o un evento corporativo, nos encargamos de que tus invitados disfruten de un banquete espectacular con la calidad y sazón de siempre. Preparamos paquetes especiales a la medida de tu festejo.";
+
+const services = [
+  {
+    title: "Paquetes Masivos",
+    desc: "Menús armados con pollos enteros, guarniciones dobles y salsas por litro optimizados para grupos de más de 20 personas."
+  },
+  {
+    title: "Servicio Calientito",
+    desc: "Logística de empaque térmico para garantizar que cada pieza de pollo y cada porción de frijoles charros llegue a la temperatura ideal."
+  },
+  {
+    title: "Personalización Total",
+    desc: "¿Prefieres solo costillas, combinados o añadir postres? Adaptamos las porciones según las necesidades de tu evento."
+  }
+];
+---
+
+<section id="catering" class="bg-stone-50 py-24 px-4 sm:px-6 lg:px-8 text-stone-900 overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- Bloque Izquierdo: Composición Visual (Collage Estilo Lovable) -->
+      <div class="lg:col-span-6 relative h-[450px] sm:h-[500px] w-full hidden sm:block">
+        <!-- Imagen Principal de Fondo -->
+        <div class="absolute top-0 left-0 w-3/4 h-4/5 rounded-3xl overflow-hidden shadow-xl border border-stone-200">
+          <img 
+            src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&auto=format&fit=crop&q=70" 
+            alt="Servicio de catering en mesa larga" 
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <!-- Imagen Secundaria Flotante Superpuesta -->
+        <div class="absolute bottom-0 right-0 w-3/5 h-3/5 rounded-3xl overflow-hidden shadow-2xl border-4 border-stone-50 transform translate-y-4">
+          <img 
+            src="https://images.unsplash.com/photo-1532634922-8fe0b757fb13?w=500&auto=format&fit=crop&q=70" 
+            alt="Compartiendo comida familiar" 
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Bloque Derecho: Información y Características de los Servicios -->
+      <div class="lg:col-span-6 space-y-8">
+        <div class="space-y-3">
+          <h3 class="text-xs sm:text-sm font-black tracking-widest text-orange-600 uppercase">
+            {title}
+          </h3>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase leading-none max-w-xl">
+            {subtitle}
+          </h2>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-xl">
+            {description}
+          </p>
+        </div>
+
+        <!-- Lista de Características del Servicio -->
+        <div class="space-y-6 max-w-xl">
+          {services.map((service) => (
+            <div class="flex gap-4 items-start">
+              <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-600">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                </svg>
+              </div>
+              <div class="space-y-1">
+                <h4 class="text-lg font-black tracking-tight uppercase leading-none text-zinc-900">
+                  {service.title}
+                </h4>
+                <p class="text-stone-500 text-sm leading-relaxed">
+                  {service.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Botón de Cotización Directa -->
+        <div class="pt-2">
+          <a
+            href="https://wa.me/525636647909?text=Hola,%20quiero%20cotizar%20un%20paquete%20de%20catering%20para%20un%20evento."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-zinc-900 hover:bg-orange-600 text-white text-xs font-black uppercase tracking-wider px-6 py-3.5 rounded-2xl transition-colors duration-200 active:scale-[0.98] shadow-md shadow-zinc-950/10"
+          >
+            Cotizar Mi Evento
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a.596.596 0 0 1-.54.06.595.595 0 0 1-.327-.49 4.312 4.312 0 0 0 .546-2.1c0-.494-.09-.974-.26-1.418C3.104 15.607 2.25 13.893 2.25 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

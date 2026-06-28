@@ -1,11 +1,38 @@
 ---
-import Welcome from '../components/Welcome.astro';
+// src/pages/index.astro
+import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Hero from '../components/features/Hero.astro';
+import Features from '../components/features/Features.astro';
+import MenuSection from '../components/features/Menu/MenuSection.astro';
+import Promotions from '../components/features/Promotions.astro';
+import Catering from '../components/features/Catering.astro';
+import LoyaltyProgram from '../components/features/LoyaltyProgram.astro';
+import Location from '../components/features/Location.astro';
+import Contacto from '../components/features/Contacto.astro';
+import Footer from '../components/shared/Footer.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Ranchicken Tecámac — Pollo Rostizado y Ranchero">
+  
+  <div id="inicio">
+    <Hero />
+  </div>
+
+  <Features />
+
+  <MenuSection />
+  
+  <Promotions />
+
+  <LoyaltyProgram />
+
+  <Catering />
+
+  <Location />
+
+  <Contacto />
+
+  <Footer />
+  
 </Layout>
