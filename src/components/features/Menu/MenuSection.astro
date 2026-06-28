@@ -138,9 +138,12 @@ const products = [
 </style>
 
 <script>
+  import { addCartItem, isCartOpen } from '../../../context/cartStore';
+
   // Lógica interactiva de filtrado en el cliente
   const filterButtons = document.querySelectorAll('.filter-btn');
   const productCards = document.querySelectorAll('.product-card');
+  const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
 
   function setFilter(category: string) {
     // Actualizar estados visuales de los botones
@@ -169,11 +172,32 @@ const products = [
   // Inicializar con la categoría "Todos" activa
   setFilter('all');
 
-  // Agregar escuchas de eventos a los botones
+  // Agregar escuchas de eventos a los botones de filtro
   filterButtons.forEach(button => {
     button.addEventListener('click', () => {
       const category = button.getAttribute('data-filter');
       if (category) setFilter(category);
+    });
+  });
+
+  // Agregar escuchas de eventos a los botones de agregar al carrito
+  addToCartButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLButtonElement;
+      
+      const id = target.dataset.id!;
+      const name = target.dataset.name!;
+      const price = Number(target.dataset.price!);
+
+      // Despachamos el elemento mapeando 'name' a la propiedad 'title' del store
+      addCartItem({
+        id,
+        title: name,
+        price
+      });
+
+      // Abrimos el panel del carrito para dar feedback inmediato al usuario
+      isCartOpen.set(true);
     });
   });
 </script>

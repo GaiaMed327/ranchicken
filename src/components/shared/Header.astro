@@ -34,31 +34,55 @@
         <a href="#contacto" class="hover:text-white transition-colors duration-200">Contacto</a>
       </nav>
 
-      <!-- Botón de WhatsApp de Escritorio -->
-      <div class="hidden md:block">
-        <a 
-          href="https://wa.me/525636647909" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold px-4 py-2.5 rounded-full transition-all duration-200 shadow-md shadow-emerald-950/20 active:scale-[0.98]"
+      <!-- Grupo de Botones de Acción (Derecha) -->
+      <div class="flex items-center gap-3">
+        
+        <!-- BOTÓN DEL CARRITO GLOBAL -->
+        <button 
+          id="open-cart-btn" 
+          class="relative w-10 h-10 rounded-full bg-zinc-900/40 border border-zinc-800 flex items-center justify-center hover:bg-zinc-800 text-zinc-200 hover:text-white transition-all duration-200 active:scale-95"
+          aria-label="Abrir carrito"
         >
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.24 8.43 3.496 2.253 2.256 3.491 5.253 3.491 8.438 0 6.58-5.351 11.928-11.93 11.928-2.006-.002-3.975-.51-5.728-1.477L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.596-1.01-5.036-2.85-6.88C16.637 2.14 14.2 1.128 11.99 1.128c-5.439 0-9.865 4.372-9.87 9.746-.002 1.773.475 3.43 1.374 4.954L2.5 21.5l5.912-1.534z"/>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
           </svg>
-          WhatsApp
-        </a>
-      </div>
+          
+          <!-- Badge contador reactivo -->
+          <span 
+            id="header-cart-badge" 
+            class="absolute -top-1 -right-1 bg-orange-600 text-[10px] font-black text-white w-4.5 h-4.5 rounded-full flex items-center justify-center border border-zinc-950 scale-0 transition-transform duration-200"
+          >
+            0
+          </span>
+        </button>
 
-      <!-- Botón Menú Móvil (Solo visible en móviles) -->
-      <button 
-        id="menu-toggle"
-        class="block md:hidden text-zinc-300 hover:text-white focus:outline-none p-2"
-        aria-label="Abrir menú"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-        </svg>
-      </button>
+        <!-- Botón de WhatsApp de Escritorio (Oculto en móvil) -->
+        <div class="hidden md:block">
+          <a 
+            href="https://wa.me/525636647909" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold px-4 py-2.5 rounded-full transition-all duration-200 shadow-md shadow-emerald-950/20 active:scale-[0.98]"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.989 0c3.183.001 6.177 1.24 8.43 3.496 2.253 2.256 3.491 5.253 3.491 8.438 0 6.58-5.351 11.928-11.93 11.928-2.006-.002-3.975-.51-5.728-1.477L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.742.002-2.596-1.01-5.036-2.85-6.88C16.637 2.14 14.2 1.128 11.99 1.128c-5.439 0-9.865 4.372-9.87 9.746-.002 1.773.475 3.43 1.374 4.954L2.5 21.5l5.912-1.534z"/>
+            </svg>
+            WhatsApp
+          </a>
+        </div>
+
+        <!-- Botón Menú Móvil (Solo visible en móviles) -->
+        <button 
+          id="menu-toggle"
+          class="block md:hidden text-zinc-300 hover:text-white focus:outline-none p-2"
+          aria-label="Abrir menú"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+
+      </div>
 
     </div>
   </div>
@@ -75,11 +99,15 @@
 </header>
 
 <script>
+  import { isCartOpen, cartItems } from '../../context/cartStore';
+
   const header = document.getElementById('main-header');
   const menuToggle = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
+  
+  const openCartBtn = document.getElementById('open-cart-btn')!;
+  const cartBadge = document.getElementById('header-cart-badge')!;
 
-  // Cambiar el fondo del header al hacer scroll para que no pierda legibilidad
   window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
       header?.classList.remove('bg-transparent', 'text-white');
@@ -90,15 +118,32 @@
     }
   });
 
-  // Mostrar/Ocultar el menú móvil
   menuToggle?.addEventListener('click', () => {
     mobileMenu?.classList.toggle('hidden');
   });
 
-  // Cerrar el menú móvil al hacer clic en un enlace
   mobileMenu?.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       mobileMenu?.classList.add('hidden');
     });
+  });
+
+  // 3. Interacción con el Almacén del Carrito (Nanostores)
+  openCartBtn.addEventListener('click', () => {
+    isCartOpen.set(true);
+  });
+
+  cartItems.subscribe((items) => {
+    const list = Object.values(items);
+    const totalCount = list.reduce((acc, item) => acc + item.quantity, 0);
+
+    if (totalCount > 0) {
+      cartBadge.innerText = String(totalCount);
+      cartBadge.classList.remove('scale-0');
+      cartBadge.classList.add('scale-100');
+    } else {
+      cartBadge.classList.remove('scale-100');
+      cartBadge.classList.add('scale-0');
+    }
   });
 </script>
